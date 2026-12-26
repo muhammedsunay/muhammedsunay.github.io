@@ -155,3 +155,8 @@ output{text-align:right;font-variant-numeric:tabular-nums}
 #viewer form{text-align:center;margin-top:.8rem}
 #viewer button{min-height:2.75rem;padding:.4rem 1.4rem;border-radius:.6rem;background:var(--cream);color:var(--ink);font-weight:600}
 @media (min-width:44rem){.shots{grid-template-columns:repeat(3,1fr)}}
+
+/* Hakkımda */
+.about{background:var(--cream);color:var(--ink);padding-block:clamp(4rem,10vw,8.5rem)}
+.about p{margin:0;max-width:26ch;font-size:clamp(1.5rem,3.6vw,2.6rem);line-height:1.25;font-weight:600;letter-spacing:-.015em}
+@media (min-width:58rem){.about .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start}.about h2{margin:0}}

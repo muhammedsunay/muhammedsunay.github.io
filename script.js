@@ -2,9 +2,7 @@
 const LINKS = {
   email: "",     // örnek: "adim@ornek.com"
   github: "https://github.com/muhammedsunay",
-  linkedin: "",
-  eklenti: "",   // Chrome eklentisinin sayfası veya kodu
-  panel: ""      // Windows panelinin indirme sayfası veya kodu
+  linkedin: ""
 };
 
 // Açılıştaki altyazılar: İngilizce kelime|Türkçe anlamı
@@ -13,8 +11,8 @@ const CUES = [
     en: "I|ben make|yapmak small|küçük tools|araçlar for|için the|belirli tanımlık screens|ekranlar I|ben stare|gözünü dikip bakmak at|-e doğru" },
   { tr: "Biri, altyazıda kaçırdığın kelimeleri yakalıyor.",
     en: "One|biri catches|yakalar the|belirli tanımlık words|kelimeler you|sen miss|kaçırmak in|içinde subtitles|altyazılar" },
-  { tr: "Diğeri, masaüstünün tepesinde sessizce saklanıyor.",
-    en: "The|belirli tanımlık other|diğeri hides|saklanır quietly|sessizce above|üstünde your|senin desktop|masaüstü" },
+  { tr: "Diğeri, masaüstünün tepesinde sessizce yaşıyor.",
+    en: "The|belirli tanımlık other|diğeri lives|yaşar quietly|sessizce at|-de, -da the|belirli tanımlık top|tepe of|-in, -ın your|senin desktop|masaüstü" },
   { tr: "Hadi, bir kelimeye tıkla.",
     en: "Go|gitmek on|devam (go on: hadi) click|tıklamak a|bir word|kelime" }
 ];
@@ -34,10 +32,6 @@ function addLink(box, href, html) {
   box.append(a);
   box.hidden = false;
 }
-document.querySelectorAll("[data-link]").forEach(box => {
-  const url = LINKS[box.dataset.link];
-  if (url) addLink(box, url, pair("Projeyi aç", "View project"));
-});
 if (LINKS.email) addLink($("contactLinks"), "mailto:" + LINKS.email, LINKS.email);
 if (LINKS.github) addLink($("contactLinks"), LINKS.github, "GitHub");
 if (LINKS.linkedin) addLink($("contactLinks"), LINKS.linkedin, "LinkedIn");
@@ -252,6 +246,16 @@ $("txt").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
+/* ---------- Ekran görüntüleri ---------- */
+document.querySelectorAll(".shots a").forEach(a => a.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  $("viewerImg").src = a.href;
+  $("viewerImg").alt = a.querySelector("img").alt;
+  $("viewer").showModal();
+}));
+$("viewer").addEventListener("click", e => { if (e.target === $("viewer")) $("viewer").close(); });
+
 /* ---------- Windows paneli ---------- */
 const dyn = $("dyn"), screenBox = $("screen");
 function openDyn(open) {
@@ -292,7 +296,7 @@ $("bri").addEventListener("input", e => {
 });
 let dropped = 0;
 function drawDrop() {
-  $("dropText").innerHTML = dropped ? pair(`${dropped} dosya bekliyor`, `${dropped} file${dropped > 1 ? "s" : ""} waiting`) : pair("Dosya bırak", "Drop files");
+  $("dropText").innerHTML = dropped ? pair(`${dropped} dosya bekliyor`, `${dropped} file${dropped > 1 ? "s" : ""} waiting`) : pair("Depo", "Shelf");
 }
 function dropFile(b) {
   if (!b || b.hidden) return;
